@@ -87,6 +87,31 @@ h1 {
     transition: background-color 0.3s;
 }
 
+.segmented-control {
+    display: flex;
+    background-color: #E2E8F0; 
+    border-radius: 8px;
+    padding: 4px;
+}
+
+.segmented-control button {
+    flex: 1;
+    padding: 8px 12px;
+    border: none;
+    background-color: transparent; 
+    color: #334155;
+    font-weight: 500;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.segmented-control button.active {
+    background-color: #FFFFFF; 
+    color: #3B82F6; 
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
 .controls #delete-all-button {
     background-color: #f6673b;
     color: white;

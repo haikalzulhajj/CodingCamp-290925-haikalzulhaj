@@ -5,22 +5,53 @@ document.addEventListener('DOMContentLoaded', function() {
     const dateInput = document.getElementById('date-input');
     const todoList = document.getElementById('todo-list');
     const deleteAllButton = document.getElementById('delete-all-button');
+    
+    const filterAllBtn = document.getElementById('filter-all-btn');
+    const filterPendingBtn = document.getElementById('filter-pending-btn');
+    const filterCompletedBtn = document.getElementById('filter-completed-btn');
 
     let todos = JSON.parse(localStorage.getItem('todos')) || [];
+    let currentFilter = 'all';
 
     function saveTodos() {
         localStorage.setItem('todos', JSON.stringify(todos));
     }
 
+    function updateActiveButton() {
+        filterAllBtn.classList.remove('active');
+        filterPendingBtn.classList.remove('active');
+        filterCompletedBtn.classList.remove('active');
+
+        if (currentFilter === 'all') {
+            filterAllBtn.classList.add('active');
+        } else if (currentFilter === 'pending') {
+            filterPendingBtn.classList.add('active');
+        } else if (currentFilter === 'completed') {
+            filterCompletedBtn.classList.add('active');
+        }
+    }
+
     function renderTodos() {
         todoList.innerHTML = '';
 
-        if (todos.length === 0) {
+        const filteredTodos = todos.filter(function(todo) {
+            if (currentFilter === 'completed') {
+                return todo.completed;
+            }
+            if (currentFilter === 'pending') {
+                return !todo.completed;
+            }
+            return true;
+        });
+
+        if (filteredTodos.length === 0) {
             todoList.innerHTML = '<li class="no-task-message">No task found</li>';
             return;
         }
 
-        todos.forEach(function(todo, index) {
+        filteredTodos.forEach(function(todo) {
+            const originalIndex = todos.findIndex(t => t === todo);
+
             const todoItem = document.createElement('li');
             todoItem.classList.add('todo-item');
             if (todo.completed) {
@@ -28,12 +59,12 @@ document.addEventListener('DOMContentLoaded', function() {
             }
             
             todoItem.innerHTML = `
-                <span class="task-text">${todo.task}</span>
+                <span class="text-task">${todo.task}</span>
                 <span>${todo.dueDate || 'No date'}</span>
                 <span>${todo.completed ? 'Completed' : 'Pending'}</span>
                 <div class="actions">
-                    <button class="complete-btn" data-index="${index}">✔</button>
-                    <button class="delete-btn" data-index="${index}">✖</button>
+                    <button class="complete-btn" data-index="${originalIndex}">✔</button>
+                    <button class="delete-btn" data-index="${originalIndex}">✖</button>
                 </div>
             `;
             
@@ -41,9 +72,26 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
+    filterAllBtn.addEventListener('click', function() {
+        currentFilter = 'all';
+        updateActiveButton();
+        renderTodos();
+    });
+
+    filterPendingBtn.addEventListener('click', function() {
+        currentFilter = 'pending';
+        updateActiveButton();
+        renderTodos();
+    });
+
+    filterCompletedBtn.addEventListener('click', function() {
+        currentFilter = 'completed';
+        updateActiveButton();
+        renderTodos();
+    });
+
     todoForm.addEventListener('submit', function(event) {
         event.preventDefault();
-
         const taskText = taskInput.value.trim();
         const dueDate = dateInput.value;
 
@@ -88,5 +136,6 @@ document.addEventListener('DOMContentLoaded', function() {
         renderTodos();
     });
 
+    updateActiveButton();
     renderTodos();
 });
