@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List App - Haikal</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container">
+        <div class="todo-app">
+            <h1>Todo List</h1>
+            <form id="todo-form">
+                <input type="text" id="task-input" placeholder="Enter a todo...">
+                <input type="date" id="date-input">
+                <button type="submit" id="add-button">Add Todo</button>
+            </form>
+
+            <div class="controls">
+                <button id="filter-button">Filter</button>
+                <button id="delete-all-button">Delete All</button>
+            </div>
+
+            <div class="todo-list-header">
+                <div class="header-item">Task</div>
+                <div class="header-item">Date</div>
+                <div class="header-item">Status</div>
+                <div class="header-item">Actions</div>
+            </div>
+
+            <ul id="todo-list">
+            </ul>
+        </div>
+    </div>
+
+    <p class="copyright">© 2025 Haikal Todo App</p>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
